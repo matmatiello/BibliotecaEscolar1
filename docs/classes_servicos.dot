@@ -1,0 +1,27 @@
+digraph G {
+ dpi=200; nodesep=0.25; ranksep=0.5;
+ node [shape=record,fontname="Liberation Sans",fontsize=13];
+ edge [fontname="Liberation Sans",fontsize=11];
+ AcervoService [label="{AcervoService||+ CadastrarAutor()\l+ CadastrarLivro()\l+ ListarAutores()\l+ ListarLivros()\l+ AutoresDoLivro()\l+ LivrosDoAutor()\l}"];
+ AlunoService [label="{AlunoService||+ Cadastrar()\l+ Listar()\l}"];
+ EmprestimoService [label="{EmprestimoService||+ Emprestar()\l+ Devolver()\l+ ListarAtivos()\l+ ListarAtrasados()\l}"];
+ IRepo [label="{«interface»\nIRepositorio\<T\>||+ Adicionar()\l+ Atualizar()\l+ BuscarPorId()\l+ Listar()\l}"];
+ Mem [label="{RepositorioMemoria\<T\>}"];
+ Json [label="{RepositorioJson\<T\>}"];
+ IRegra [label="{«interface»\nIRegraEmprestimo||+ Validar()\l}"];
+ Regras [label="{RegraExemplarDisponivel}"];
+ R2 [label="{RegraLimitePorAluno}"];
+ R3 [label="{RegraSemAtraso}"];
+ R4 [label="{RegraSemLivroRepetido}"];
+ IRelogio [label="{«interface»\nIRelogio|+ Hoje : DateTime}"];
+ RelogioSistema [label="RelogioSistema"];
+
+ rankdir=LR;
+ {AcervoService AlunoService EmprestimoService} -> IRepo [style=dashed,arrowhead=vee];
+ EmprestimoService -> IRegra [arrowhead=vee,label="0..*"];
+ EmprestimoService -> IRelogio [arrowhead=vee];
+ IRegra -> {Regras R2 R3 R4} [dir=back,arrowtail=empty,style=dashed];
+ IRelogio -> RelogioSistema [dir=back,arrowtail=empty,style=dashed];
+ IRepo -> Mem [dir=back,arrowtail=empty,style=dashed];
+ Mem -> Json [dir=back,arrowtail=empty];
+}

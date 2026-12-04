@@ -1,0 +1,21 @@
+digraph G {
+ dpi=200; nodesep=0.25; ranksep=0.5;
+ node [shape=record,fontname="Liberation Sans",fontsize=13];
+ edge [fontname="Liberation Sans",fontsize=11];
+ MenuController [label="{MenuController||+ Executar()}"];
+ AcervoController [label="{AcervoController||+ CadastrarAutor()\l+ CadastrarLivro()\l+ ListarAutores()\l+ ListarLivros()\l+ LivrosPorAutor()\l}"];
+ AlunoController [label="{AlunoController||+ Cadastrar()\l+ Listar()\l}"];
+ EmprestimoController [label="{EmprestimoController||+ Emprestar()\l+ Devolver()\l+ ListarAtivos()\l+ ListarAtrasados()\l}"];
+ IView [label="{«interface»\nIView||+ Mostrar()\l+ Perguntar()\l}"];
+ ConsoleView [label="{ConsoleView}"];
+ AcervoService [label="{AcervoService||+ CadastrarAutor()\l+ CadastrarLivro()\l+ ListarAutores()\l+ ListarLivros()\l+ AutoresDoLivro()\l+ LivrosDoAutor()\l}"];
+ AlunoService [label="{AlunoService||+ Cadastrar()\l+ Listar()\l}"];
+ EmprestimoService [label="{EmprestimoService||+ Emprestar()\l+ Devolver()\l+ ListarAtivos()\l+ ListarAtrasados()\l}"];
+
+ MenuController -> {AcervoController AlunoController EmprestimoController} [arrowhead=vee];
+ {AcervoController AlunoController EmprestimoController MenuController} -> IView [style=dashed,arrowhead=vee];
+ IView -> ConsoleView [dir=back,arrowtail=empty,style=dashed];
+ AcervoController -> AcervoService [arrowhead=vee];
+ AlunoController -> AlunoService [arrowhead=vee];
+ EmprestimoController -> EmprestimoService [arrowhead=vee];
+}

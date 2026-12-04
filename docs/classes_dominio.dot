@@ -1,0 +1,16 @@
+digraph G {
+ dpi=200; nodesep=0.5; ranksep=0.7;
+ node [shape=record,fontname="Liberation Sans",fontsize=11];
+ edge [fontname="Liberation Sans",fontsize=10];
+ Entidade [label="{Entidade (abstrata)|+ Id : int\l}"];
+ Livro [label="{Livro|+ Titulo : string\l+ Isbn : string\l+ Quantidade : int\l}"];
+ Autor [label="{Autor|+ Nome : string\l}"];
+ LivroAutor [label="{LivroAutor|+ LivroId : int\l+ AutorId : int\l}"];
+ Aluno [label="{Aluno|+ Nome : string\l+ Matricula : string\l+ Turma : string\l}"];
+ Emprestimo [label="{Emprestimo|+ LivroId : int\l+ AlunoId : int\l+ DataEmprestimo : DateTime\l+ DataPrevista : DateTime\l+ DataDevolucao : DateTime?\l|+ Ativo : bool\l+ Atrasado(hoje) : bool\l}"];
+ Entidade -> {Livro Autor LivroAutor Aluno Emprestimo} [dir=back,arrowtail=empty];
+ Livro -> LivroAutor [arrowhead=none,taillabel="1",headlabel="1..*"];
+ Autor -> LivroAutor [arrowhead=none,taillabel="1",headlabel="0..*"];
+ Livro -> Emprestimo [arrowhead=none,taillabel="1",headlabel="0..*"];
+ Aluno -> Emprestimo [arrowhead=none,taillabel="1",headlabel="0..*"];
+}
