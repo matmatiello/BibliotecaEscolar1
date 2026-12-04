@@ -15,9 +15,7 @@ Aplicação de console em C# (.NET 10), com arquitetura MVC e princípios SOLID.
 Os dados ficam na pasta `dados/` (fora do Git). Use apenas dados fictícios nas demonstrações.
 
 ## Build
-O GitHub Actions executa os testes e publica o programa para Windows como artefato (aba Actions).
+O GitHub Actions compila o projeto e executa os testes automaticamente (aba Actions).
 
 ## Integrantes
 - Enzo Matiello
-- Caio Manfio
-- Cauã Bezerra
