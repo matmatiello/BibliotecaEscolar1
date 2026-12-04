@@ -1,4 +1,4 @@
-# Biblioteca Escolar
+# Biblioteca Escola
 
 O sistema permite controlar o acervo, os alunos e os empréstimos de uma biblioteca escolar.
 Aplicação de console em C# (.NET 10), com arquitetura MVC e princípios SOLID.
