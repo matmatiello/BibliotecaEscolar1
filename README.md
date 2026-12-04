@@ -16,3 +16,8 @@ Os dados ficam na pasta `dados/` (fora do Git). Use apenas dados fictícios nas 
 
 ## Build
 O GitHub Actions executa os testes e publica o programa para Windows como artefato (aba Actions).
+
+## Integrantes
+- Enzo Matiello
+- Caio Manfio
+- Cauã Bezerra
