@@ -20,3 +20,4 @@ O GitHub Actions compila o projeto e executa os testes automaticamente (aba Acti
 ## Integrantes
 - Enzo Matiello
 - Cauã Bezerra
+- Caio Manfio
